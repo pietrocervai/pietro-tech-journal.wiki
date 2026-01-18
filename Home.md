@@ -7,4 +7,5 @@
 # Topics
 
 * [[Networking]]
-![download](https://github.com/user-attachments/assets/14bab0af-1da9-4b7d-90d0-7e2cf306fbab)
+
+<img width="201" height="251" alt="image" src="https://github.com/user-attachments/assets/2ef97f6f-b23c-4227-98a1-a97faf224f52" />
