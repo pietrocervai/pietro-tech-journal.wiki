@@ -1,0 +1,10 @@
+- Nanoscale
+- Near-field (NFC)
+- Body (BAN)
+- Personal (PAN)
+- Near-me (NAN)
+- Local (LAN)
+- Campus (CAN)
+- Metropolitan (MAN)
+- Regional (RAN)
+- Wide (WAN)
