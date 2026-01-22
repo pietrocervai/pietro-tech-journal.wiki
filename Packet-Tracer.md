@@ -15,19 +15,19 @@
 The packet Tracer is the "canvas" you use to build your network
 
 ### Devices
-The lower left has categories of devices and cables that you can drag onto the workspace
+The lower left has categories of devices and cables that you can drag onto the workspace  
 [ADD A PICTURE HERE!]
 
 ### Cabling
-Cabling "Category" uses the lightening bolt icon
+Cabling "Category" uses the lightning bolt icon  
 [ADD A PICTURE HERE!]
 
 ### Configure Devices
-Clicking on a device will bring up the configuration interface for that device: Router CLI Example
+Clicking on a device will bring up the configuration interface for that device: Router CLI Example  
 [ADD A PICTURE HERE!]
 
 Clicking on a device will bring up the configuration interface  
-Server Example:
+Server Example:  
 [ADD A PICTURE HERE!]
 
 ### Packet Tracer - "Hover"
