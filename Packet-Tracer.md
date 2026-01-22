@@ -11,4 +11,6 @@
 - Practice configuring equipment that you may not have access to
 - Design and test network configurations before you build
 
-##
+## Packet Tracer - Workspace
+The packet Tracer is the "canvas" you use to build your network
+<img width="1364" height="724" alt="image" src="https://github.com/user-attachments/assets/7db92c7d-7ee4-416d-aa67-5e58d8eaf4c5" />
