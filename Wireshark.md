@@ -1,0 +1,7 @@
+- Popular tool for "capturing" network traffic
+  - Also called "sniffing"
+- Captures all traffic to and from the local host
+- Will parse packet "headers" and display the info an organized way
+- Can filter results to show specific sessions, protocols, host, etc.
+---
+- [[Running Wireshark]]
