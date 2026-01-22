@@ -12,3 +12,8 @@
 | D      |  13     |
 | E     |  14     |
 | F      |  15     |
+
+
+- An 8-bit byte is frequently shown as a pair of hexadecimal (hex) digits
+
+> Hex is widely used to represent colors in HTML tags: color="00FF0E", 6 hex digits are enough to specify 16.7 million different combinations of RGB
