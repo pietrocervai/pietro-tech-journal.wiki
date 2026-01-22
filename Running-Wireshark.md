@@ -1,0 +1,8 @@
+- View interfaces under "capture"
+  - Will show you which NIC is processing traffic
+- Start Capture - let it run for a bit - stop capture
+- View results
+  - Wireshark will display:
+  - The MAC Address in the Ethernet Header
+  - The IP Addresses
+  - And show the Hex/Binary from the actual packet
