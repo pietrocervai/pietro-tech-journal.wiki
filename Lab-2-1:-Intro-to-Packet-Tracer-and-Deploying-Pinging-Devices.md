@@ -27,8 +27,7 @@ To ensure devices can communicate, configure each PC with an IP address:
 
 To test the connection:  
 - Go to the first PC, open the **Desktop** tab, then select **Command Prompt**.  
-- Run:  
-> ping 192.168.3.200
+- Run: `ping 192.168.3.200`
 - If it sends 4 packets successfully, the connection works!
 
 ## Questions
