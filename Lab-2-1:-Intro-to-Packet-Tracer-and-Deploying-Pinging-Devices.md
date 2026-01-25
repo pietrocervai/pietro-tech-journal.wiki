@@ -39,8 +39,8 @@ To test the connection:
 
 ## Questions
 - How do you deploy workstations and switches in Packet Tracer?
-  - By selecting the category and subcategory in the bottom left box, after that you can select the specific device in the box next to it.
+  - By selecting the category and subcategory in the bottom left box. After that, you can select the specific device in the box next to it. 
 - How do connect these devices with cables?  
-  - By selecting the cable you want and then the two devices you have to connect, you'll have to select a specific connection type
-- How do you access the command-line terminal on a Packet Tracer PC?  
-  - Click the PC, then in the window open the Desktop tab, then select Command Prompt.
+  - By selecting the cable you want and then the two devices you need to connect. You will then have to select a specific connection type.
+- How do you access the command-line terminal on a Packet Tracer PC?      
+  - Click the PC, then in the window open the **Desktop** tab, and select **Command Prompt**.
