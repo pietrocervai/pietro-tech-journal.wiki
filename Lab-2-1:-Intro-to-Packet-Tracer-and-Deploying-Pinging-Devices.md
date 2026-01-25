@@ -30,6 +30,13 @@ To test the connection:
 - Run: `ping 192.168.3.200`
 - If it sends 4 packets successfully, the connection works!
 
+## Basic Commands
+
+- **ping**: Checks if another device on the network is reachable.  
+- Usage: `ping [IP address]`  
+- Example: `ping 192.168.3.200`  
+- Sends small packets to test connectivity and response time.
+
 ## Questions
 - How do you deploy workstations and switches in Packet Tracer?
   - By selecting the category and subcategory in the bottom left box, after that you can select the specific device in the box next to it.
