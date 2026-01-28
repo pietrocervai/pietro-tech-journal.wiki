@@ -22,8 +22,8 @@ We also used Wireshark to capture and analyze ICMP (ping) packets.
    `icmp`
 2. Click on an ICMP Echo Request packet.
 
-  - Source MAC address → this is the MAC address of your computer (workstation NIC)
-  - Destination MAC address → this is the MAC address of the default gateway (router interface)
+   - Source MAC address → this is the MAC address of your computer (workstation NIC)
+   - Destination MAC address → this is the MAC address of the default gateway (router interface)
 3. Click on an ICMP Echo Reply packet.
 
    - Source MAC address → this is the MAC address of the default gateway (router interface)
