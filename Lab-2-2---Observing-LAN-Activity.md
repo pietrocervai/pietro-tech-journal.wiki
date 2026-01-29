@@ -66,6 +66,9 @@ This helps identify the MAC address of the workstation and the MAC address of th
   - Every device has a MAC address, so when you get a new device, it already has one.
   - If you want to know your MAC address, you type `ipconfig /all`
 - What is Wireshark and how to use it. 
-  - Wireshark is a network protocol analyzer
+  - Wireshark is a network protocol analyzer that can capture and analyze network traffic
 - How to find a protocol in Whireshark.
+  - You have two options:
+    - The first one is applying a filter like `icmp`, and getting only those protocols in the analysis
+    - But you can also scroll all the way through to find what you're looking for. This is a long process, and it's not worth it
 
