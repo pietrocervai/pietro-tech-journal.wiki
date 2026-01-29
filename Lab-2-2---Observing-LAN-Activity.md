@@ -43,7 +43,7 @@ This helps identify the MAC address of the workstation and the MAC address of th
 5. Filter the capture using:
    `icmp`
 
-##Commands
+## Commands
 ### On Windows Command Prompt
 - To see IP information and default gateway:
 `ipconfig /all`
