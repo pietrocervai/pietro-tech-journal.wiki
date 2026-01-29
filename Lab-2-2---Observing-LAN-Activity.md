@@ -54,6 +54,6 @@ This helps identify the MAC address of the workstation and the MAC address of th
 
 ### In Wireshark
 - To filter only ICMP packets:
-icmp
+`icmp`
 
 
