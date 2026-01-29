@@ -56,4 +56,15 @@ This helps identify the MAC address of the workstation and the MAC address of th
 - To filter only ICMP packets:
 `icmp`
 
+## Questions
+
+- What is a MAC address and what are its components?
+  - A MAC address is an identifier assigned to a NIC for identifying the hardware
+    - The first 6 hexadecimal codes are used to indicate the vendor of the network interface
+    - The last 6 hexadecimal values are unique numbers assigned by the vendor
+- How to get a MAC address.
+  - Every device has a MAC address, so when you get a new device, it already has one.
+  - If you want to know your MAC address, you type `ipconfig /all`
+- What is Wireshark and how to use it. 
+- How to find a protocol in Whireshark.
 
