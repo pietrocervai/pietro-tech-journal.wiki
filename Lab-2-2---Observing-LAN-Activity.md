@@ -43,4 +43,17 @@ This helps identify the MAC address of the workstation and the MAC address of th
 5. Filter the capture using:
    `icmp`
 
+##Commands
+### On Windows Command Prompt
+- To see IP information and default gateway:
+`ipconfig /all`
+- To ping the default gateway:
+`ping <default_gateway_ip>`
+- To ping an outside website:
+`ping www.timeslive.co.za`
+
+### In Wireshark
+- To filter only ICMP packets:
+icmp
+
 
