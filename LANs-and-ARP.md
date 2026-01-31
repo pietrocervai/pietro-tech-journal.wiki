@@ -21,3 +21,16 @@ In these networks, switches connect devices
 Switches are Layer 2 devices, and inspect packets for MAC addresses  
 They keep track of which MAC addresses are connected to which physical ports
 
+### Switch Lookup Tables
+Switches store MAC addresses and Port information in a table
+- Different Names for table
+  - CAM Table
+  - MAC Table
+  - Lookup Table
+- In this example:
+  - C sending to A
+  - Switch know to just send to port 2
+![Legacy-Ethernet-Switches-Work-Paul-2013](https://github.com/user-attachments/assets/1fb72c14-576a-4f0d-a766-88089d9f1d8f)
+Learn addresses by watching packets  
+When the switch is first turned on, it acts like a hub until table is built.
+<img width="780" height="439" alt="NetBlog11Fig1" src="https://github.com/user-attachments/assets/2fc2df91-6ff3-482d-859d-488befa2a598" />
