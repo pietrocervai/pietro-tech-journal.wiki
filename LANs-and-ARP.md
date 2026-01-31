@@ -34,3 +34,28 @@ Switches store MAC addresses and Port information in a table
 Learn addresses by watching packets  
 When the switch is first turned on, it acts like a hub until table is built.
 <img width="780" height="439" alt="NetBlog11Fig1" src="https://github.com/user-attachments/assets/2fc2df91-6ff3-482d-859d-488befa2a598" />
+When switches don't know a MAC, they will flood out all ports (like a hub)
+
+## Hubs versus Switches
+- Ethernet Hubs (almost obsolete)
+  - Layer 1 device - Examine only the bits
+  - Whatever comes in one interface is forwarded out to all other interfaces (except the one it came in on)
+  - Half-duplex interfaces, only one device can send, or we have a collision
+- Ethernet Switches
+  - Layer 2 device - Examine Ethernet frames
+  - Mac Addresses Tables - Filter or flood Ethernet frames
+    - Flood - Ethernet broadcast and unknown unicasts
+    - Unknown unicast is when the Destination MAC addresses in not in the switch's MAC address table
+  - Full-duplex interfaces - Can both send and receive at the same time - NO collisions
+
+### How do systems in a LAN find each other's MAC addresses?
+## With ARP (Address Resolution Protocol)
+**Scenario:** C1 communicates with C3  
+
+- **Step 1:** C1 wants to send data to C3  
+- **Step 2:** C1 knows only C3’s **IP address** (or hostname), not its **MAC address**  
+- **Step 3:** Network Interface Cards (**NICs**) process frames using **MAC addresses**  
+- **Step 4:** C1 sends an **ARP broadcast** to all devices on the local network  
+- **Step 5:** The ARP request asks: *Who has IP `192.168.1.12`?*  
+- **Step 6:** C3 responds **directly** to C1 with its **MAC address**
+
