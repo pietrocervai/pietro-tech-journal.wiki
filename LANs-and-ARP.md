@@ -72,3 +72,9 @@ The sustem send an ARP request to the Default Gateway
 - So even if the packet is intended for Google, the destination MAC will always be the next NIC
 - As a packet crosses networks, the Layer 3 Header (IP) stays the same, but:
   - The Layer 2 Header (MAC) is rewritten as it crosses each router
+### ARP and "Broadcast Domains"
+So, if systems need to ARP broadcast whenever they want to talk to a new system on the same network, how large can those networks be?
+
+On modern networks, ARP abd other broadcasts will cause problems with more than a few thousand hosts.  
+One of the reasons we create different networks  
+These networks are connected by routers
