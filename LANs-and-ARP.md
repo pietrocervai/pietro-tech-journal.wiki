@@ -59,3 +59,16 @@ When switches don't know a MAC, they will flood out all ports (like a hub)
 - **Step 5:** The ARP request asks: *Who has IP `192.168.1.12`?*  
 - **Step 6:** C3 responds **directly** to C1 with its **MAC address**
 
+### ARP Cache
+It would be inefficient to ARP Broadcast for the same IP over and over again  
+Operating Systems use ARP Cache to store the MAC addresses of recently resolved IP addresses  
+ARP command will show info on the cache
+ 
+### ARP and Default Gateway
+What happens when a system tries to connect to a system on a different network?  
+
+The sustem send an ARP request to the Default Gateway
+- The Layer 2 Header (Source and Destination MAC) are always addressed for direct NIC-to-NIC communication
+- So even if the packet is intended for Google, the destination MAC will always be the next NIC
+- As a packet crosses networks, the Layer 3 Header (IP) stays the same, but:
+  - The Layer 2 Header (MAC) is rewritten as it crosses each router
