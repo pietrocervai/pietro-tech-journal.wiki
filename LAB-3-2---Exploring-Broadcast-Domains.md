@@ -13,6 +13,10 @@ The instructions are similar to the lab (i have to put the lab)
 4. Filter the result in ICMP
 5. Analyze
 
+## Command used
+ping
+fylter wireshark with ICMP
+
 ## What went wrong
 The lab is asking for pinging a partner, the problem is that windows firewall is not permitting it, so you can only see the request witouth the replies.
 
