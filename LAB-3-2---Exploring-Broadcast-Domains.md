@@ -1,5 +1,5 @@
 ## Brief Summary of the Lab
-This lab expands on a previous lab [[Lab-3-1---ARP-Observation]] by analyzing **Layer 2 broadcast behavior** during network communication.  
+This lab expands on a previous lab ([[Lab-3-1---ARP-Observation]]) by analyzing **Layer 2 broadcast behavior** during network communication.  
 Using packet captures, the goal is to observe how ICMP traffic is handled and how devices communicate on the local network.
 
 ## Tools Used
