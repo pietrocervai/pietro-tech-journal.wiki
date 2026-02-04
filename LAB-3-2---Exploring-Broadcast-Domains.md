@@ -11,7 +11,7 @@ The procedure follows the same structure as the previous lab:
 1. Start a packet capture in Wireshark
 2. Send ICMP traffic using `ping`
 3. Stop the capture
-4. Apply an ICMP display filter
+4. Apply an `ICMP` display filter
 5. Analyze the captured packets
 
 ## Commands Used
