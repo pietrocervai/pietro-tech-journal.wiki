@@ -1,22 +1,23 @@
-## Brief summary of the lab
-This lab is an expand of the lab (i have to instert the lab), trhough the layer 2 broadcast
+## Brief Summary of the Lab
+This lab expands on a previous lab by analyzing **Layer 2 broadcast behavior** during network communication.  
+Using packet captures, the goal is to observe how ICMP traffic is handled and how devices communicate on the local network.
 
-## Tool used
-Wireshark
-Windows prompt command
+## Tools Used
+- **Wireshark**
+- **Windows Command Prompt**
 
 ## Instructions
-The instructions are similar to the lab (i have to put the lab)
-1. start a capture
-2. ping
-3. stop the capture
-4. Filter the result in ICMP
-5. Analyze
+The procedure follows the same structure as the previous lab:
+1. Start a packet capture in Wireshark
+2. Send ICMP traffic using `ping`
+3. Stop the capture
+4. Apply an ICMP display filter
+5. Analyze the captured packets
 
-## Command used
-ping
-fylter wireshark with ICMP
+## Commands Used
+- `ping <destination IP>`
+- Wireshark display filter: `icmp`
 
-## What went wrong
-The lab is asking for pinging a partner, the problem is that windows firewall is not permitting it, so you can only see the request witouth the replies.
-
+## What Went Wrong
+The lab requires pinging a partner’s machine. However, **Windows Firewall blocks incoming ICMP Echo Requests by default**.  
+Because of this, only the **ICMP Echo Requests** are visible in Wireshark, while **no Echo Replies** are received.
