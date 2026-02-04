@@ -19,5 +19,5 @@ The procedure follows the same structure as the previous lab:
 - Wireshark display filter: `icmp`
 
 ## What Went Wrong
-The lab requires pinging a partner’s machine. However, **Windows Firewall blocks incoming ICMP Echo Requests by default**.  
-Because of this, only the **ICMP Echo Requests** are visible in Wireshark, while **no Echo Replies** are received.
+The lab requires pinging a partner’s machine. However, **Windows Firewall blocks incoming requests by default**.  
+Because of this, only the **Requests** are visible in Wireshark.
