@@ -15,7 +15,7 @@ The procedure follows the same structure as the previous lab:
 5. Analyze the captured packets
 
 ## Commands Used
-- `ping <destination IP>`
+- ```ping <destination IP>```
 - Wireshark display filter: `icmp`
 
 ## What Went Wrong
