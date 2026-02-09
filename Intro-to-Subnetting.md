@@ -41,4 +41,4 @@ The subnet mask uses 1 and 0 bits to indicate that the corresponding bit of the 
 
 The Subnet Mask indicates how many bits are used for the Network and how many for the Host
 
-#Page 10 Intro to subnetting, keep going tomorrow
+# Page 10 Intro to subnetting, keep going tomorrow
