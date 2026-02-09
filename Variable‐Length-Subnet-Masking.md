@@ -27,8 +27,10 @@ Using standard subnet sizes:
 - **Broadcast address**: the last address before the next network  
   - Example: next network `192.168.10.128 → broadcast 192.168.10.127`
 
-| Hosts | Subnetmask | Octet | Increment | Network Address | Subnet mask | 1<sup>st</sup> usable address | Last usable address | Broadcast address |
+| Hosts | Subnet mask | Octet | Increment | Network Address | Subnet mask | 1<sup>st</sup> usable address | Last usable address | Broadcast address |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-|  |  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |  |
+| 100 | /25 | 4 | 128 | 192.168.10.0 | /25 | 192.168.10.1 | 192.168.10.126 | 192.168.10.127 |
+| 50 | /26 | 4 | 64 | 192.168.10.128 | /26 | 192.168.10.129 | 192.168.10.190 | 192.168.10.191 |
+| 20 | /28 | 4 | 16 | 192.168.10.192 | /28 | 192.168.10.193 | 192.168.10.206 | 192.168.10.207 |
+|  |  |  |  | 192.168.10.208 | /28 |  |  |  |
 |  |  |  |  |  |  |  |  |  |
