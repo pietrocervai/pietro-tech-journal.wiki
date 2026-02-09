@@ -20,3 +20,10 @@ We interpret as dotted decimal: `129.170.18.220`
 - The highest value in an octet is 255
 
 ## Network Addressing: IP Address
+- IP Address includes both the Network ID and Host ID
+- Net ID is always at the beginning of the address
+  - IP address is always 32 bits
+  - Net ID can be different lengths, anywhere from 8 to 30 bits
+  - Host ID is whatever is left over
+  - Subnet Mask defines how many bits are in the Net ID
+
