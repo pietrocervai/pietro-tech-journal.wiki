@@ -165,12 +165,3 @@ PC 1: `192.168.3.10`
 PC 2: `192.168.3.11`  
 PC 3: `192.168.3.12`
 
----
-
-## Important Note
-
-A router operates at **Layer 3 (Network Layer)** of the OSI model.  
-Layer 2 devices are switches.
-
-This lab demonstrates **Layer 3 routing between multiple networks**.
-
