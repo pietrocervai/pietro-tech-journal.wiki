@@ -50,12 +50,13 @@ Using standard subnet sizes:
 
 
 ## Example using *third octect*
-We want to create **3 subnets** from the network **192.168.10.0/24**.  
+We want to create **3 subnets** from the network **10.10.0.0/22**.  
 The required number of hosts per subnet is **500, 200, and 100**.
 
 | Hosts | Subnet mask | Octet | Increment | Network Address | Subnet mask | 1<sup>st</sup> usable address | Last usable address | Broadcast address |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| 500 | /23 |  |  |  |  |  |  |  |
-| 200 | /22 |  |  |  |  |  |  |  |
-| 100 |  |  |  |  |  |  |  |  |
+| 500 | /23 | 3 | 2 | 10.10.0.0 | /23 | 10.10.0.1 | 10.10.1.254 | 10.10.1.255 |
+| 200 | /24 | 3 | 1 | 10.10.2.0 | /24 | 10.10.2.1 | 10.10.2.254 | 10.10.2.255 |
+| 100 | /25 | 4 | 128 | 10.10.3.0 | /25 | 10.10.3.1 | 10.10.3.126 | 10.10.3.127 |
+|  |  |  |  | 10.10.3.128 |  |  |  |  |
 |  |  |  |  |  |  |  |  |  |
