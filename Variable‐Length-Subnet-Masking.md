@@ -31,6 +31,14 @@ Using standard subnet sizes:
 - 50 hosts → requires **64 addresses**
 - 10 hosts → requires **16 addresses**
 
+| Hosts | Subnet mask | Octet | Increment | Network Address | Subnet mask | 1<sup>st</sup> usable address | Last usable address | Broadcast address |
+| ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
+| 100 | /25 | 4 | 128 | 192.168.10.0 | /25 | 192.168.10.1 | 192.168.10.126 | 192.168.10.127 |
+| 50 | /26 | 4 | 64 | 192.168.10.128 | /26 | 192.168.10.129 | 192.168.10.190 | 192.168.10.191 |
+| 20 | /28 | 4 | 16 | 192.168.10.192 | /28 | 192.168.10.193 | 192.168.10.206 | 192.168.10.207 |
+|  |  |  |  | 192.168.10.208 | /28 |  |  |  |
+|  |  |  |  |  |  |  |  |  |
+
 ### Address Rules
 - **First usable address**: the network address + 1  
   - Example: `192.168.10.0 → 192.168.10.1`
@@ -39,10 +47,15 @@ Using standard subnet sizes:
 - **Broadcast address**: the last address before the next network  
   - Example: next network `192.168.10.128 → broadcast 192.168.10.127`
 
+
+
+## Example using *third octect*
+We want to create **3 subnets** from the network **192.168.10.0/24**.  
+The required number of hosts per subnet is **500, 200, and 100**.
+
 | Hosts | Subnet mask | Octet | Increment | Network Address | Subnet mask | 1<sup>st</sup> usable address | Last usable address | Broadcast address |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| 100 | /25 | 4 | 128 | 192.168.10.0 | /25 | 192.168.10.1 | 192.168.10.126 | 192.168.10.127 |
-| 50 | /26 | 4 | 64 | 192.168.10.128 | /26 | 192.168.10.129 | 192.168.10.190 | 192.168.10.191 |
-| 20 | /28 | 4 | 16 | 192.168.10.192 | /28 | 192.168.10.193 | 192.168.10.206 | 192.168.10.207 |
-|  |  |  |  | 192.168.10.208 | /28 |  |  |  |
+| 500 | /23 |  |  |  |  |  |  |  |
+| 200 | /22 |  |  |  |  |  |  |  |
+| 100 |  |  |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |  |  |
