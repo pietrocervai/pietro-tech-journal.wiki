@@ -6,7 +6,6 @@
 
 ## Topics
 
-* [[Networking]]
 ---
 ## Other Courses
 * [[MineAccademy]]
