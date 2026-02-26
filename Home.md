@@ -8,4 +8,4 @@
 
 ---
 ## Other Courses
-* [[MineAccademy]]
+* [[MineAcademy]]
