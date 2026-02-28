@@ -1,6 +1,6 @@
 ### Week 1
 - [[3. Deep waters of Minecraft & Java]]
-- [[4. Behinf the curtains of plugins]]
+- [[4. Behind the curtains of plugins]]
 - [[5. Installing Java]]
 - [[6. Tools of titans]]
 - [[6.1 IntelliJ setup]]
