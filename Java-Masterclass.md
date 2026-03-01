@@ -1,5 +1,4 @@
 ### Week 1
-- [[3. Deep waters of Minecraft & Java]]
 - [[4. Behind the curtains of plugins]]
 - [[5. Installing Java]]
 - [[6. Tools of titans]]
