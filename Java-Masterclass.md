@@ -7,6 +7,7 @@
 - [[8. Rapid coder secrets]]
 - [[9. Multi-Java setup]]
 ### Week 2
+- [[1. Knocking doors]]
 ### Week 3
 ### Week 4
 ### Week 5
