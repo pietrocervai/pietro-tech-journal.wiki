@@ -8,6 +8,7 @@
 - [[9. Multi-Java setup]]
 ### Week 2
 - [[1. Knocking doors]]
+- [[2. Comments]]
 ### Week 3
 ### Week 4
 ### Week 5
