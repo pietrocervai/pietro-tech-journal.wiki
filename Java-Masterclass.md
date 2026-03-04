@@ -9,6 +9,14 @@
 ### Week 2
 - [[1. Knocking doors]]
 - [[2. Comments]]
+- [[3. Storing data]]
+- [[4. Refactoring]]
+- [[5. Uploading to GitHub]]
+- [[6. Operators and conditions]]
+- [[7. Loops]]
+- [[8. Errors: Making and solving them]]
+- [[9. Standards are what define you]]
+- [[10. Standalone Java Program]]
 ### Week 3
 ### Week 4
 ### Week 5
