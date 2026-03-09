@@ -22,14 +22,23 @@
 - [[10. Standalone Java Program]]
 ### Week 3
 - [[1. Seeing the matrix]]
-- [[. ]]
-- [[. ]]
-- [[. ]]
-- [[. ]]
-- [[. ]]
-- [[. ]]
-- [[. ]]
-- [[. ]]
+- [[2. Keyword this]]
+- [[3. Constructors]]
+- [[4. Inheritance & polymorphism]]
+- [[5. Abstract classes vs interface]]
+- [[6. Casting and instanceof]]
+- [[7. Access modifiers]]
+- [[8. Using == vs equals()]]
+- [[9. Static]]
+- [[10. $100 calculator]]
+- [[11. Grouping your data]]
+- [[12. Collections framework]]
+- [[13. Wrapper classes]]
+- [[14. Generics]]
+- [[15. Maps]]
+- [[16. Hashing]]
+- [[17. Sorting your army]]
+
 
 ### Week 4
 ### Week 5
