@@ -22,6 +22,8 @@
 - [[10. Standalone Java Program]]
 ### Week 3
 - [[1. Seeing the matrix]]
+  - **basic concepts of object-oriented programming in Java**, including **classes, objects, fields, methods, instances, importing classes, and how objects are created and compared in memory**.
+
 - [[2. Keyword this]]
 - [[3. Constructors]]
 - [[4. Inheritance & polymorphism]]
