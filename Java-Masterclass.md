@@ -21,5 +21,15 @@
 - [[9. Standards are what define you]]
 - [[10. Standalone Java Program]]
 ### Week 3
+- [[1. Seeing the matrix]]
+- [[. ]]
+- [[. ]]
+- [[. ]]
+- [[. ]]
+- [[. ]]
+- [[. ]]
+- [[. ]]
+- [[. ]]
+
 ### Week 4
 ### Week 5
