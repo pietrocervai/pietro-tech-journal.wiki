@@ -2,3 +2,5 @@
 
 - [[MineAcademy]]
   - [[Java Masterclass]]
+  - [[Project Orion]]
+  - [[NMS Advanced]]
