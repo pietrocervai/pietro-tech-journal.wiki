@@ -1,3 +1,4 @@
-[[NET150]]
+- [[NET150]]
 
-[[MineAcademy]]
+- [[MineAcademy]]
+  - [[Java Masterclass]]
