@@ -3,6 +3,7 @@ This is the network we're going to be working with:
 <img width="886" height="445" alt="image" src="https://github.com/user-attachments/assets/0b9e8d64-9e75-47ac-aa84-78d2c0722463" />  
 
 ## Creating a static router
+### Configure them
 1. Click on R1
   - Go on the CLI tab and go on the "config mode" by running these commands:
 ```dash
@@ -40,3 +41,13 @@ ip route 10.10.20.0 255.255.255.0 10.10.10.1
 ```dash
 ip route 192.168.20.0 255.255.255.0 10.10.10.1
 ```
+### Test
+You should now be able to ping other PCs in other networks, try to ping another PCs, see if you can  
+
+You can also see every route and network that each router know:
+- Click on a router
+- Go on CLI, and run:
+```dash
+show ip route
+```
+You will see every netowork the router knows and how to reach it
