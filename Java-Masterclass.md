@@ -43,4 +43,18 @@
 
 
 ### Week 4
+- [[1. Recursive NASA method]]
+- [[2. Custom toString]]
+- [[3. Random lesson]]
+- [[4. Enumerations]]
+- [[5. Switches]]
+- [[6. Labels]]
+- [[7. Entering multi-dimensions]]
+- [[8. Static imports]]
+- [[9. Anonymous constructors & initizers]]
+- [[10. Static constructors & initializers]]
+- [[11. Lambda expression]]
+- [[12. Annotations]]
+- [[13. Custom annotations & Command framework]]
+- [[114. Parallelism]]
 ### Week 5
