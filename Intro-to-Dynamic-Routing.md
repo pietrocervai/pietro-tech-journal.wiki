@@ -11,7 +11,7 @@ At a minimum, router tables need to have:
 
 May also contain other data like distance (how many hops to the network) and preference if there are more than one entries for the same route
 
-## How are Routing tables built 
+## How are routing tables built 
 ### Static:
 - Network admins can type them into the router configuration
 - e.g.: ip route 192.168.4.0 255.255.255.0 192.168.3.2 Fa0/1
@@ -29,11 +29,54 @@ Imagine creating Static Routes for this network!
 
 ## Routing Protocols
 - Routing protocols are just that, protocols!
-- Routers use the protocols to send info (packets) to one another about network and how to access them
+- Routers use the protocols to send info (packets) to one another about network and how to access it
 - Routers use the info to build their routing tables
 
 RIP as a Routing Protocol
 - Routing Information Protocol
 
 - Routers use "routing protocols" to exchange routing information with each other
-  - IGP is used to refer to the process running on the router
+  - **IGP** is used to refer to the process running on routers inside an organization's network
+  - **EGP** is used to refer to the process running between routers bordering directly connected ISP networks
+
+## What is an IGP
+Interior Gateway Protocol
+- Within an organization
+- Carries information about internal infrastructure prefixes
+- Widely used IGPs:
+  - RIPv2
+  - OSPF
+  - ISIS
+## What is an EGP
+Exterior Gateway Protocol
+- Used to convey routing information between organizations
+- De-coupled from the IGP
+- The current widely used EGP is BGP (Border Gateway Protocol)
+
+### Why do we need an EGP
+- Scaling to a large network
+  - Hierarchy
+  - Limit the scope of failure
+- Define Administrative Boundary
+- Policy
+  - Control reachability of prefixes
+  - Merge separate organizations
+  - Connect multiple IGPs
+
+## Dynamic IGP Types
+Distance Vector, like RIP v2!
+- Routers send out broadcasts/multicasts with their routing table
+- Other routers listen and update their tables accordingly
+- Typically send tables every 30-60 seconds
+- Routing preference is based solely on Hops (how many routers between networks)
+
+It is very easy to configure, great for simple/smaller networks, but...  
+It's noisy (lots of broadcasts), slow to converge, and does not scale to large or complex networks
+
+## Link State IGP
+Alternative to Distance Vector protocols like RIP
+- More popular method for IGP
+- Routers figure out who their neighbor is
+- After initial convergence, only send Hello's (keep-alives) and Link State updates with changes
+- Uses more advanced route selection metrics (notably bandwidth)
+- Open Shortest Path First (OSPF) is the most popular IGP
