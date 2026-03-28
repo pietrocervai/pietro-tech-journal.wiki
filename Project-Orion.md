@@ -1,4 +1,10 @@
 Week 1
-- [[. ]]
-- [[. ]]
-- [[. ]]
+- [[1. The 2 plugin creation methods]]
+- [[2. Game events]]
+- [[3. Proper logging]]
+- [[4. Commands]]
+- [[5. Permissions]]
+- [[6. Timer & countdowns]]
+- [[7. Setting & localization]]
+- [[8. Let's have a conversation]]
+- [[9. Performance optimization]]
