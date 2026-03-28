@@ -1,34 +1,85 @@
-In this lab we created a simple network, where we are going to see the address table of the switch, and the ARP table of the computers.
+In this lab, we created a simple network to explore:
+- The **MAC address table** of a switch
+- The **ARP table** of computers
 
-This is network we created:
-<img width="590" height="338" alt="image" src="https://github.com/user-attachments/assets/f8fea75c-8953-4489-9196-ac6224955fba" />
-I won't give you the instructions for every set up step because you can find it on another lab page.
+---
 
-## Address table of the switch
-To check the address table of the switch you just need to go on the `CLI` of the switch and get into the admin mode,
-### How to veryfy if you are in the admin mode
-- Admin Mode
+## Network Topology
+
+![Network Diagram](https://github.com/user-attachments/assets/f8fea75c-8953-4489-9196-ac6224955fba)
+
+> Setup steps are not included here (see previous labs).
+
+---
+
+## Switch MAC Address Table
+
+The switch stores MAC addresses in a table to know **which device is connected to which port**.
+
+### Access the CLI
+
+- Open the switch
+- Go to the **CLI**
+
+### Enter Admin Mode
+
+Check your current mode:
+
+- **Admin Mode**
   - `Switch#`
-- Normal Mode
+
+- **User (Normal) Mode**
   - `Switch>`
-  - Type `enable` to get into the admin mode
-- Config Mode
-  - `Switch (config)#`
-  - Type `exit` to get back to the basic mode for admin
-### Address table
-To see the address table type:
-```dash
+  - Enter admin mode:
+  
+```bash
+enable
+```
+
+- **Config Mode**
+  - `Switch(config)#`
+  - Exit back to admin mode:
+  
+```bash
+exit
+```
+
+---
+
+### Show MAC Address Table
+
+Run:
+
+```bash
 show mac-address-table
 ```
-Now you can review the Mac addresses and ports
-This is an example of a table:  
-<img width="237" height="117" alt="image" src="https://github.com/user-attachments/assets/02500679-0ab1-48fd-bd46-7e391c9b8090" />
 
-## ARP table
-To see the arp table on a pc, open the Command prompt and run this command:
-```dash
+- Displays:
+  - MAC addresses
+  - Associated ports
+  - VLAN info (if present)
+
+### Example
+
+![MAC Table Example](https://github.com/user-attachments/assets/02500679-0ab1-48fd-bd46-7e391c9b8090)
+
+---
+
+## ARP Table (On PC)
+
+The ARP table maps:
+- **IP addresses → MAC addresses**
+
+### Open Command Prompt
+
+On a PC, run:
+
+```bash
 arp -a
 ```
-This is an example of a table:
-<img width="286" height="65" alt="image" src="https://github.com/user-attachments/assets/810773e1-a006-42ea-aeca-d17f120c6f9c" />
 
+- Shows all known IP ↔ MAC mappings
+
+### Example
+
+![ARP Table Example](https://github.com/user-attachments/assets/810773e1-a006-42ea-aeca-d17f120c6f9c)
