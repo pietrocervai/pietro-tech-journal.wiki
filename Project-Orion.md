@@ -3,6 +3,8 @@ Week 1
 - [[2. Game events]]
 - [[3. Proper logging]]
 - [[4. Commands]]
+  - [[4.1 Foundation Commands]]
+  - [[4.2 Subcommands]]
 - [[5. Permissions]]
 - [[6. Timer & countdowns]]
 - [[7. Setting & localization]]
