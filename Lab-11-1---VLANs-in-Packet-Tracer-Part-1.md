@@ -1,36 +1,102 @@
-In this lab we're using VLAN in networks
+In this lab, we configure and use **VLANs (Virtual Local Area Networks)**.
 
-This is the network topology used, you can download it on canvas on do it on your own
-<img width="1066" height="782" alt="image" src="https://github.com/user-attachments/assets/0973114b-2d15-437c-8269-0c6f258cbd55" />
+---
 
-## Configring the switches
-1. Tap the first switch
-2. Go on config > VLAN
-3. Add the VLAN Support giving a number and a name
-    - In our case we added:
-    - VLAN Number: `10` Name: `ENG`
-    - VLAN Number: `20` Name: `MKT`
-    - VLAN Number: `30` Name: `ACT`
-4. Go on the GigabitEthernet
-5. Switch to trunk mode
-    - Add all the VLANs
-6. Repeat step 4 & 5 based on how many witches are connected to it and how many GigabitEthernet ports you're using
+## Network Topology
 
-### Do this for every switch
-## Connect Devices
-1. Assign an IP and default gateway on each pc
-    - Remember, each VLAN it's is own network, so even if they are connected to a different switch they're consider in the same network, so the default gateway is the same and the network IP too
+![Network Diagram](https://github.com/user-attachments/assets/0973114b-2d15-437c-8269-0c6f258cbd55)
 
-### Our case:
-- ENG network is 192.168.10.0/24 and the default gateway will be 192.168.10.1
-- MKT network is 192.168.20.0/24 and the default gateway will be 192.168.20.1
-- ACT network is 192.168.30.0/24 and the default gateway will be 192.168.30.1
+> You can download this topology from Canvas or recreate it yourself.
 
-2. Connect the PCs to the switches
-    - Use the same Port you used for the VLANs!!
-3. Connect the switches using a Crossover Cable
+---
 
-## Test if everything work
-Try pinging each computer inside their VLAN
-you can only ping computer on the same VLAN
-  
+## Configuring the Switches
+
+### Create VLANs
+
+1. Click on the first switch
+2. Go to **Config → VLAN**
+3. Add VLANs by assigning a number and a name:
+
+   - VLAN `10` → `ENG`
+   - VLAN `20` → `MKT`
+   - VLAN `30` → `ACT`
+
+---
+
+### Configure Trunk Ports
+
+4. Go to **GigabitEthernet interface**
+5. Set the port to **Trunk Mode**
+6. Allow all VLANs on the trunk
+
+7. Repeat for:
+   - Every uplink port
+   - Every connection between switches
+
+---
+
+### Repeat for All Switches
+
+- Each switch must have:
+  - Same VLANs created
+  - Correct trunk configuration
+
+---
+
+## Connecting Devices
+
+### Assign IP Addresses
+
+Each VLAN is its **own network**:
+
+- Devices in the same VLAN:
+  - Share the **same network**
+  - Use the **same default gateway**
+- Devices in different VLANs:
+  - Cannot communicate without routing
+
+---
+
+### Network Setup (Example)
+
+- **ENG (VLAN 10)**
+  - Network: `192.168.10.0/24`
+  - Gateway: `192.168.10.1`
+
+- **MKT (VLAN 20)**
+  - Network: `192.168.20.0/24`
+  - Gateway: `192.168.20.1`
+
+- **ACT (VLAN 30)**
+  - Network: `192.168.30.0/24`
+  - Gateway: `192.168.30.1`
+
+---
+
+### Connect PCs
+
+1. Assign:
+   - IP address
+   - Default gateway
+
+2. Connect PCs to switches:
+   - Use the **same ports configured for VLANs**
+
+3. Connect switches together:
+   - Use a **crossover cable**
+
+---
+
+## Testing the Network
+
+- Ping devices within the same VLAN:
+
+```bash
+ping [IP_ADDRESS]
+```
+
+### Expected Result
+
+- Same VLAN → **Ping works**
+- Different VLAN → **Ping fails** (no routing configured)
