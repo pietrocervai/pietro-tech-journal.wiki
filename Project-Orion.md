@@ -8,5 +8,6 @@ Week 1
 - [[5. Permissions]]
 - [[6. Timer & countdowns]]
 - [[7. Setting & localization]]
+  - [[7.1 Settings & localization]]
 - [[8. Let's have a conversation]]
 - [[9. Performance optimization]]
