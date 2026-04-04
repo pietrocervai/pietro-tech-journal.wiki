@@ -12,7 +12,7 @@ A VLAN is:
 - A group of devices on one or more LANs that are configured to communicate as if they were attached to the same wire
 - When in fact, they are located on several different LAN segments
 - Because VLANs are based on logical instead of physical connections, they are extremely flexible
-<img width="371" height="282" alt="image" src="https://github.com/user-attachments/assets/21fedbfe-d0fd-4046-9ac5-9b606abff392" />
+<img width="371" height="282" alt="image" src="https://github.com/user-attachments/assets/21fedbfe-d0fd-4046-9ac5-9b606abff392" />  
 ## A bit about VLANs
 VLANs define broadcast domains in a Layer 2 network
 - A broadcast domain is the set of all devices that will receive broadcast frams originating from any device within the set
