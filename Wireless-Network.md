@@ -77,6 +77,44 @@ Remember:
 ## Wi-Fi Channels - 2.4 GHz
 WiFi channels operate primarily at the 2.4 GHz frequency of the spectrum  
 There are 11 Channels each 20MHz wide, and a total bandwidth of 100MHz is available  
-Math does not add up, so channels overlap!
+Math does not add up, so channels overlap!  
 
+To get 11 Channels to fit:
+- Each channels's center point is spaced 5MHz from the adjacent channels
 
+## Wi-Fi Security
+Wi-Fi Protected Access (WPA2) provides:
+- Authentication
+and
+- Encryption
+## Wifi Security - Authentication
+WPA2 Athentication:  
+- Pre-Shared Key (PSK): Password set for the SSID
+> Think Wi-Fi in a CAfe with Password on the board
+Or
+- Enterprise: Integrated with organization directory
+> Think Champ-Student with username/password
+
+## MAnagin AP - Methods
+### Direct Control:
+- Standalone AP's that are configured independently
+- AKA "Fat AP"
+- Good for single AP's/small business/home
+### Controller-Based:
+- AP's get their configuration from a central controller
+- Central controller is a hardware appliance or VM in the data center
+- Great for multi-AP deployments and widely used
+- AKA "Thin AP's"
+
+## Managing AP-Methods
+### Cluster:
+- Newer method
+- AP's connect to each other over the network - from P2P/Mesh
+- Make the configuration on 1 AP and distribute it to others
+- No controller
+- Great for installation with a few AP's and relatively simple config
+### Controller-Less
+- AP's get their configuration from a cloud-based service
+- Supported by a specific vendor, like a "controller in the Cloud."
+- Manage through the admin portal
+- Increasingly popular (Cisco Meraki, Aruba Central...)
