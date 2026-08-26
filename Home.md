@@ -1,6 +1,7 @@
 # Pietro's Tech Journal
 ## Course Journal
 * [[NET150]]
+* [[SYS255]]
 
 ***
 
