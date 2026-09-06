@@ -41,7 +41,6 @@ Set up ad01 (Windows Server 2022) as a Domain Controller + DNS server for 10.0.5
   - Click **Time zone** link → set to **(UTC-05:00) Eastern Time (US & Canada)**
   - Click **Computer name** link → **Change...** → type `ad01-yourname` → OK → Restart Now
 
-*(Picture: Local Server properties after reboot)*
 
 ## Step 4: Verify networking on ad01
 
@@ -49,7 +48,6 @@ Set up ad01 (Windows Server 2022) as a Domain Controller + DNS server for 10.0.5
 - Run: `whoami`
 - Run: `ping google.com`
 
-*(Picture: PowerShell output)*
 
 ## Step 5: Install AD DS role
 
@@ -63,7 +61,6 @@ Set up ad01 (Windows Server 2022) as a Domain Controller + DNS server for 10.0.5
 - Click **Yes** on the confirmation popup
 - Click **Install**
 
-*(Picture: Add Roles wizard mid-install)*
 
 ## Step 6: Promote server to Domain Controller
 
@@ -85,7 +82,6 @@ Note: after reboot you log in as **Domain Administrator**, not Local Administrat
 - Open **Server Manager** → **Local Server** → click Ethernet0 link → Properties → double-click IPv4
 - Confirm Preferred DNS now shows **127.0.0.1**
 
-*(Picture: DNS forwarders + IPv4 properties)*
 
 ## Step 8: Add DNS A record for fw01
 
@@ -97,7 +93,6 @@ Note: after reboot you log in as **Domain Administrator**, not Local Administrat
 - Check **"Update associated pointer (PTR) record"**
 - Click **Add Host** (a warning about the reverse zone may appear — click OK, expected)
 
-*(Picture: New Host dialog)*
 
 ## Step 9: Create reverse lookup zone
 
@@ -112,7 +107,6 @@ Note: after reboot you log in as **Domain Administrator**, not Local Administrat
 - Check **"Update associated pointer (PTR) record"**
 - Click **Apply** → **OK**
 
-*(Picture: fw01 Properties + reverse lookup zone showing PTR entries)*
 
 ## Step 11: Create domain admin user
 
@@ -127,7 +121,6 @@ Note: after reboot you log in as **Domain Administrator**, not Local Administrat
 - Right-click the new user → **Add to a group...**
 - Type `Domain Admins` → **Check Names** → **OK**
 
-*(Picture: New Object - User dialog + Add to group dialog)*
 
 ## Step 12: Create regular (non-admin) domain user
 
@@ -135,7 +128,6 @@ Note: after reboot you log in as **Domain Administrator**, not Local Administrat
   - Logon name: `first.lastname` (no `-adm`)
   - Do **not** add to Domain Admins group
 
-*(Picture: Users list showing both accounts)*
 
 Note: avoid logging in with the shared "Administrator" account going forward — use your named accounts for accountability.
 
@@ -146,7 +138,6 @@ Note: avoid logging in with the shared "Administrator" account going forward —
 - Click **OK** → **Close**
 - ⚠️ Important: a system must point to the domain's DNS server before joining, or the join will fail
 
-*(Picture: wks01 IPv4 properties)*
 
 ## Step 14: Test name resolution on wks01
 
@@ -157,7 +148,6 @@ Note: avoid logging in with the shared "Administrator" account going forward —
 - Run: `ping yourname.local`
 - Note: plain `ping fw01-yourname` (unqualified) still fails until domain-joined — expected
 
-*(Picture: PowerShell nslookup/ping output)*
 
 ## Step 15: Rename wks01 (if not already done)
 
@@ -172,20 +162,9 @@ Note: avoid logging in with the shared "Administrator" account going forward —
 - Wait for **"Welcome to the yourname domain"** message → **OK**
 - Click **OK** on restart prompt → **Restart Now**
 
-*(Picture: Computer Name/Domain Changes + Welcome dialog)*
 
-## Step 17: Confirm computer joined (on ad01)
-
-- **Active Directory Users and Computers** → expand yourname.local → click **Computers** folder
-- Should auto-show **WKS01-YOURNAME**
-- Don't add computer entries manually — AD adds them automatically on join
-
-*(Picture: Computers folder showing wks01 — Deliverable 1)*
-
-
-## Step 19: Log into wks01 with domain account
+## Step 17: Log into wks01 with domain account
 
 - On wks01 login screen, click **Other user**
 - Username: `firstname.lastname@yourname` (regular account, NOT the -adm account)
 - Enter password → confirm you're signing into the Domain, not the local workstation
-
