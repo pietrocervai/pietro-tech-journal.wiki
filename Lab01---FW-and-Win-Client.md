@@ -6,7 +6,6 @@ Set up virtual firewall (fw01) and Windows client (wks01) so they can reach each
 
 ## Step 1: Check network plan
 
-*(Picture: architecture diagram)*
 
 ## Step 2: Set fw01 net0 = WAN
 
@@ -18,7 +17,6 @@ Set up virtual firewall (fw01) and Windows client (wks01) so they can reach each
 - Click **OK**
 - Note down the MAC address shown in this same window
 
-*(Picture: net0 settings)*
 
 ## Step 3: Set fw01 net1 = LAN
 
@@ -28,14 +26,12 @@ Set up virtual firewall (fw01) and Windows client (wks01) so they can reach each
 - Click **OK**
 - Note down this MAC address too
 
-*(Picture: net1 settings)*
 
 ## Step 4: Power on fw01, open console
 
 - Select fw01 VM → click **Start** (top right)
 - Click **Console** in left menu (or **>_ Console**)
 
-*(Picture: pfSense console menu)*
 
 ## Step 5: Assign interfaces
 
@@ -77,7 +73,6 @@ Set up virtual firewall (fw01) and Windows client (wks01) so they can reach each
 - Bridge dropdown → select same LAN as Step 3
 - Click **OK**
 
-*(Picture: wks01 network settings)*
 
 ## Step 9: Rename wks01
 
@@ -111,7 +106,6 @@ Set up virtual firewall (fw01) and Windows client (wks01) so they can reach each
   - Preferred DNS: **10.0.5.2**
 - Click **OK** → **Close**
 
-*(Picture: IPv4 properties window)*
 
 ## Step 12: Log into pfSense web GUI
 
@@ -120,7 +114,6 @@ Set up virtual firewall (fw01) and Windows client (wks01) so they can reach each
 - Username: **admin**
 - Password: same one set on console in Step 6/7 setup
 
-*(Picture: pfSense login page)*
 
 ## Step 13: Run setup wizard
 
@@ -134,6 +127,3 @@ Set up virtual firewall (fw01) and Windows client (wks01) so they can reach each
 - Set Root Password page:
   - Enter a password you'll remember
 - Click **Next** through remaining pages → **Finish**
-
-
-
