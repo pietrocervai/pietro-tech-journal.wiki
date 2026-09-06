@@ -1,3 +1,5 @@
+# lab1
+
 ## Objective
 
 Set up virtual firewall (fw01) and Windows client (wks01) so they can reach each other and the internet.
@@ -8,127 +10,130 @@ Set up virtual firewall (fw01) and Windows client (wks01) so they can reach each
 
 ## Step 2: Set fw01 net0 = WAN
 
-- Open fw01 VM settings in Proxmox
-- Edit Network Device (net0)
-- Bridge = your section's WAN
-- Write down MAC address
+- Proxmox web UI → left sidebar → click your node
+- Click **fw01** VM
+- Click **Hardware** tab
+- Double-click **Network Device (net0)**
+- Bridge dropdown → select your section's **WAN** (e.g. SYS-255-01-WAN)
+- Click **OK**
+- Note down the MAC address shown in this same window
 
 *(Picture: net0 settings)*
 
 ## Step 3: Set fw01 net1 = LAN
 
-- Edit Network Device (net1)
-- Bridge = your section's LAN
-- Write down MAC address
+- Same VM → **Hardware** tab
+- Double-click **Network Device (net1)**
+- Bridge dropdown → select your section's **LAN** (e.g. SYS-255-01-LAN-yourname)
+- Click **OK**
+- Note down this MAC address too
 
 *(Picture: net1 settings)*
 
 ## Step 4: Power on fw01, open console
 
+- Select fw01 VM → click **Start** (top right)
+- Click **Console** in left menu (or **>_ Console**)
+
 *(Picture: pfSense console menu)*
 
 ## Step 5: Assign interfaces
 
-- Option 1 in console
-- Match MAC addresses to WAN/LAN
-- No VLANs
-- Confirm assignment
+- In console, type **1** → Enter (Assign Interfaces)
+- Compare MAC addresses shown to the ones written down in Steps 2–3
+- When asked about VLANs → press Enter (no)
+- Type the WAN interface name (e.g. vtnet0) when prompted for WAN
+- Type the LAN interface name (e.g. vtnet1) when prompted for LAN
+- Confirm with **y**
 
 ## Step 6: Set WAN IP
 
-- Option 2 → WAN
-- No DHCP
-- IP = your assigned WAN IP (from Canvas)
-- Subnet = /24
-- Gateway = 10.0.17.2
-- DNS = 10.0.17.2
-- No IPv6, no DHCP server, no HTTP
+- Type **2** → Enter (Set interface IP address)
+- Type **1** (WAN)
+- DHCP? → type **n**
+- Enter your assigned WAN IP (from Canvas Network Assignments)
+- Subnet bit count: **24**
+- Upstream gateway: **10.0.17.2**
+- IPv6? → press Enter to skip
+- DHCP server on WAN? → **n**
+- Revert to HTTP? → **n**
 
 ## Step 7: Set LAN IP
 
-- Option 2 → LAN
-- No DHCP
-- IP = 10.0.5.2
-- Subnet = /24
-- No gateway
-- No IPv6, no DHCP server, no HTTP
+- Type **2** → Enter again
+- Type **2** (LAN)
+- DHCP? → **n**
+- IP: **10.0.5.2**
+- Subnet bit count: **24**
+- Upstream gateway → press Enter (none, LAN is the gateway)
+- IPv6? → press Enter to skip
+- DHCP server on LAN? → **n**
+- Revert to HTTP? → **n**
 
 ## Step 8: Set wks01 network adapter = LAN
 
-- Edit wks01 VM network settings
-- Bridge = your section's LAN
+- Proxmox web UI → click **wks01** VM
+- **Hardware** tab → double-click **Network Device**
+- Bridge dropdown → select same LAN as Step 3
+- Click **OK**
 
 *(Picture: wks01 network settings)*
 
 ## Step 9: Rename wks01
 
-- This PC → Properties → Change Settings → Change
-- Name: wks01-yourfirstname
+- On wks01 desktop, open **File Explorer**
+- Right-click **This PC** (left sidebar) → **Properties**
+- Click **Change Settings** (right side, under Computer name)
+- Click **Change...** button
+- Computer name field → type `wks01-yourfirstname`
+- Click **OK** → OK again → **Restart Now**
 
 ## Step 10: Create new local admin account
 
-- Add new local administrator user
-- Log into new account
+- Start menu → search **Settings** → **Accounts** → **Family & other users**
+- Click **Add someone else to this PC**
+- Click **I don't have this person's sign-in information** → **Add a user without a Microsoft account**
+- Enter username + password
+- Click the new account → **Change account type** → set to **Administrator**
+- Sign out → sign into the new account
 
 ## Step 11: Set wks01 static IP
 
-- IP: 10.0.5.100
-- Subnet: 255.255.255.0
-- Gateway: 10.0.5.2
-- DNS: 10.0.5.2
+- Click network icon (bottom-right taskbar) → **Network & Internet settings**
+- Click **Change adapter options**
+- Right-click **Ethernet** → **Properties**
+- Double-click **Internet Protocol Version 4 (TCP/IPv4)**
+- Select **Use the following IP address**:
+  - IP address: **10.0.5.100**
+  - Subnet mask: **255.255.255.0**
+  - Default gateway: **10.0.5.2**
+- Select **Use the following DNS server addresses**:
+  - Preferred DNS: **10.0.5.2**
+- Click **OK** → **Close**
 
 *(Picture: IPv4 properties window)*
 
 ## Step 12: Log into pfSense web GUI
 
-- Browser on wks01 → 10.0.5.2
-- Login: admin / your console password
+- On wks01, open a browser → go to **https://10.0.5.2**
+- Click through/accept the certificate warning
+- Username: **admin**
+- Password: same one set on console in Step 6/7 setup
 
 *(Picture: pfSense login page)*
 
 ## Step 13: Run setup wizard
 
-- Hostname: fw1-yourfirstname
-- Domain: yourfirstname.local
-- Primary DNS: 8.8.8.8
-- WAN page: uncheck "Block private networks from entering via WAN"
-- Set root password
+- After login, wizard starts automatically (or Skip if it doesn't show — go to **System → Setup Wizard**)
+- General Information page:
+  - Hostname: `fw1-yourfirstname`
+  - Domain: `yourfirstname.local`
+  - Primary DNS: **8.8.8.8**
+- Configure WAN Interface page:
+  - Under **RFC1918 Networks**, uncheck **"Block private networks from entering via WAN"**
+- Set Root Password page:
+  - Enter a password you'll remember
+- Click **Next** through remaining pages → **Finish**
 
-## Step 14: Test fw01 internet access
 
-- Console → option 8 (shell)
-- `ping -c 1 champlain.edu`
-- `exit`
 
-*(Picture: ping result — Deliverable 1)*
-
-## Step 15: Test wks01 PowerShell
-
-- Open PowerShell
-- Run: `whoami`, `hostname`, `ping -n 1 google.com`, `ipconfig`
-
-*(Picture: PowerShell output — Deliverable 2)*
-
-## Step 16: Test wks01 browser
-
-- Chrome → champlain.edu
-
-*(Picture: browser + VM window banner — Deliverable 3)*
-
-## Step 17: Trace route
-
-- `tracert -h 3 champlain.edu`
-
-*(Picture: tracert hops 1-3 — Deliverable 4)*
-
-## Step 18: List 3 unfamiliar terms/steps
-
--
--
--
-
-## Observations
-
-## Issues / Troubleshooting
-
-## Conclusion
