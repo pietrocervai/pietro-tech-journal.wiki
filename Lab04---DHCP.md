@@ -146,8 +146,4 @@ max-lease-time 14400;
 
 *(Deliverable 4 — two screenshots: the new config lines + status confirming the restart)*
 
-## Step 17: Tech journal — explore 3 more DHCP-related items
 
-- Research 3 additional DHCP concepts/options not covered above (e.g. DHCP relay, reservations, option 66/67, lease renewal timers T1/T2)
-- Capture or find related packets in Wireshark for each if possible
-- Write notes in your journal
