@@ -67,4 +67,4 @@ There are two common places to check:
 
 ## Difference between
 - `/var/log/btmp` — binary log file specifically for **failed login attempts** across the system (viewed with `lastb`, not `cat`, since it's not plain text)
-  - `journalctl -u sshd` — the systemd journal specifically for the **sshd service's** own logged output (all connection attempts, not just failures, and not limited to logins — includes service start/stop/restart events too)
+- `journalctl -u sshd` — the systemd journal specifically for the **sshd service's** own logged output (all connection attempts, not just failures, and not limited to logins — includes service start/stop/restart events too)
