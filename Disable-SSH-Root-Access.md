@@ -61,8 +61,10 @@ There are two common places to check:
 - `id root`
 - Or: `cat /etc/passwd | grep root`
 
-## Step 8: Explain the logic (Deliverable 2)
-
+### Logic
 - Root's UID is **0** — this is fixed on every Linux system, UID 0 always means root/superuser, regardless of username
 - `PermitRootLogin no` in `sshd_config` doesn't check UID directly — it specifically blocks the SSH daemon from allowing the **username** `root` to authenticate over SSH at all, before password/key checking even matters
-- Write in your own words: is this blocking based on the username, the UID, or something else? Check what the logs actually say (e.g. does it reference "root" the name, or "uid=0")
+
+## Difference between
+- `/var/log/btmp` — binary log file specifically for **failed login attempts** across the system (viewed with `lastb`, not `cat`, since it's not plain text)
+  - `journalctl -u sshd` — the systemd journal specifically for the **sshd service's** own logged output (all connection attempts, not just failures, and not limited to logins — includes service start/stop/restart events too)
