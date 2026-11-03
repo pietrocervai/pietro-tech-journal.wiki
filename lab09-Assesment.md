@@ -171,20 +171,28 @@ After that | -100%
 <li><code>sudo -l</code> — it should list <code>(ALL) ALL</code></li>
 <li>Do the rest of this step with this account</li>
 </ul>
-<h3>8.2 Switch PHP to a version MediaWiki supports</h3>
+<h3>8.2 Pick a PHP version MediaWiki supports</h3>
 <ul>
-<li><code>php -v</code> — see what you have now</li>
+<li><code>php -v</code> — on a fresh server this says "command not found" because PHP isn't installed yet; that's fine</li>
 <li><code>sudo dnf module list php</code> — see which streams are available</li>
+<li>Fresh server (no PHP yet):
+<ul>
+<li><code>sudo dnf module enable php:8.2 -y</code></li>
+</ul>
+</li>
+<li>If PHP is already installed (like on web01):
+<ul>
 <li><code>sudo dnf module switch-to php:8.2 -y</code></li>
+</ul>
+</li>
 <li>If 8.2 isn't listed, use the newest stream that is 8.1 or higher (up to 8.3)</li>
-<li><code>php -v</code> — confirm it now shows 8.1 or higher</li>
 <li>The newest stable MediaWiki (1.46) needs PHP 8.3 or higher — use the 8.3 stream if you pick that one</li>
 </ul>
-<h3>8.3 Install the PHP extensions</h3>
+<h3>8.3 Install PHP and the extensions</h3>
 <ul>
-<li>Required:
+<li>Install PHP itself with the required extensions:
 <ul>
-<li><code>sudo dnf install -y php-mysqlnd php-xml php-mbstring php-intl</code></li>
+<li><code>sudo dnf install -y php php-mysqlnd php-xml php-mbstring php-intl</code></li>
 </ul>
 </li>
 <li>Optional (the installer recommends them):
@@ -192,7 +200,8 @@ After that | -100%
 <li><code>sudo dnf install -y php-gd php-opcache php-pecl-apcu</code></li>
 </ul>
 </li>
-<li>Restart so Apache loads them:
+<li><code>php -v</code> — confirm it now shows 8.1 or higher</li>
+<li>Restart so Apache loads PHP:
 <ul>
 <li><code>sudo systemctl restart httpd</code></li>
 </ul>
