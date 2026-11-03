@@ -2,13 +2,21 @@
  
 ## Objective
  
-Rehearse the Linux assessment: build a new Linux server like any other host in the infrastructure, join it to the `yourname.local` domain, install an HTTP server, then install and set up a blogging or content management system of your choice (**not WordPress**) and show it working — more than a "Hello world".
+Rehearse and complete the Linux assessment: build the replacement server **blog02** like any other host in the infrastructure (IP **.25**), join it to the `yourname.local` domain, install an HTTP server, then install and configure a blogging or content management system of your choice (**not WordPress**) and show it working — more than a "Hello world".
  
 ## About the assessment
  
-- Next week web02 is gone and replaced by a server called **blog**
+- Your web server is gone — it has been replaced by a new server, **blog02**
 - Properly rehearsed, the assessment should take about **30 minutes**
 - ⚠️ web01 is decommissioned the morning of the assessment — practice on web01 or in your own virtual environment before then
+- Open internet and open notes, but **not open e-neighbor** — you are on your own for the submission, with no communication with another student
+## Requirements
+ 
+- Normal setup like the other hosts in your infrastructure, with an IP of **.25**
+- Join blog to your AD domain **after a snapshot**
+- Log in to blog with PuTTY or PowerShell/ssh from a Windows system as a **domain user**
+- Install and configure a content management system on blog
+- Demonstrate your working blog via its URL
 ## Late penalties
  
 | When the deliverables are handed in | Penalty |
@@ -33,23 +41,57 @@ Rehearse the Linux assessment: build a new Linux server like any other host in t
  
 - Same as [[lab7|Apache Lab]] Step 3 (`sudo nmtui`):
   - IPv4 **Manual**
-  - Addresses: the IP for this server (see note below)
+  - Addresses: **10.0.5.25/24**
   - Gateway: **10.0.5.2**
   - DNS servers: **10.0.5.6**
   - Search domains: `yourname.local`
-  - Hostname: `blog01-yourname` (use the name the assessment gives you)
-- The PDF only says the IP is "under .11" — confirm with your instructor whether that means `.11` or a lower address
-- In your lab, `10.0.5.2`, `.4`, `.6`, `.8` and `.10` are already used — pick one that isn't
+  - Hostname: `blog02-yourname`
+- The assessment says the IP is `.25`, so `10.0.5.25`
+- When rehearsing on web01, use `web01-yourname` and `10.0.5.10` wherever this lab says `blog02-yourname` and `10.0.5.25`
 ## Step 4: Create the named sudo user
  
 - Same as [[lab7|Apache Lab]] Step 4
-## Step 5: Add the DNS A + PTR records (on ad02)
+## Step 5: Add the DNS records, then test from Windows
  
-- Same as [[lab7|Apache Lab]] Step 5 — name and IP of the new server
-## Step 6: Join the domain
+### 5.1 Add the A + PTR records (on ad02)
  
+- Same as [[lab7|Apache Lab]] Step 5 — name `blog02-yourname`, IP `10.0.5.25`
+### 5.2 SSH in from a Windows system and run the checks
+ 
+- From wks02 (PowerShell) or ad02 (PuTTY or PowerShell):
+  - `ssh yourusername@blog02-yourname`
+  - Log in as your **named local user** (not root)
+- Elevate to root:
+  - `sudo -i`
+- Run the pings:
+  - `ping -c1 google.com`
+  - `ping -c1 ad02-yourname`
+  - `ping -c1 fw02-yourname`
+*(Deliverable 1 — screenshot of the SSH session from a Windows system to blog showing the login as a named user (not root), your elevation to root, and successful pings to google.com, ad02-name and fw02-name)*
+ 
+### 5.3 Run the DNS lookups
+ 
+- `nslookup` isn't installed by default on Rocky: `sudo dnf install -y bind-utils` — see [[lab7|Apache Lab]] Step 6
+- In the same SSH session:
+  - `nslookup 10.0.5.2`
+  - `nslookup 10.0.5.6`
+  - `nslookup champlain.edu`
+- The first two should return the fw02 and ad02 names
+- `champlain.edu` should return a "Non-authoritative answer" with an address
+*(Deliverable 2 — screenshot of the SSH session from a Windows system to blog showing the nslookups for 10.0.5.2, 10.0.5.6 and champlain.edu)*
+ 
+## Step 6: Take a snapshot, then join the domain
+ 
+- The assessment says to join **after a snap** — take a Proxmox snapshot first (**Snapshots** tab → **Take Snapshot**), same as Step 1
 - Follow [[lab7-domain-join|Tech Log - Linux Domain Join]] — time check, packages, `realm join`, `realm list`
 - Confirm the server shows up under **Computers** in Active Directory Users and Computers on ad02
+- Log out, then log in from a Windows system with your domain admin account:
+  - PowerShell: `ssh firstname.lastname-adm@yourname.local@blog02-yourname`
+  - PuTTY login as: `firstname.lastname-adm@yourname.local`
+- ⚠️ Do this login before you use the `-adm` account anywhere else — the "Creating home directory" message only shows the first time
+- Run `id`
+*(Deliverable 3 — screenshot of the SSH session from a Windows system to blog showing the -adm AD account login after the domain join, its home directory creation, and the id command)*
+ 
 ## Step 7: Install the HTTP server
  
 - After joining the domain, follow [[lab7-apache|Tech Log - Apache and firewall-cmd]] Steps 1–3:
@@ -75,7 +117,7 @@ Rehearse the Linux assessment: build a new Linux server like any other host in t
 - The group name has to match what `id` prints for your domain account, with the space escaped by a backslash
 - Log out, then log in with your domain admin account:
   - PuTTY login as: `firstname.lastname-adm@yourname.local`
-  - PowerShell: `ssh firstname.lastname-adm@yourname.local@blog01-yourname`
+  - PowerShell: `ssh firstname.lastname-adm@yourname.local@blog02-yourname`
 - Check it worked:
   - `id`
   - `sudo -l`
@@ -138,7 +180,7 @@ EXIT;
 - `sudo systemctl restart httpd`
 ### 8.8 Open the web installer
  
-- On wks02, browser → `http://blog01-yourname/blog/`
+- On wks02, browser → `http://blog02-yourname/blog/`
 - It should redirect to the MediaWiki installer
 - If you get a blank page or an error: `sudo tail -n 20 /var/log/httpd/error_log`
 ### 8.9 Walk through the installer
@@ -156,7 +198,7 @@ EXIT;
   - → **Continue**
 - **Database settings:** keep the defaults → **Continue**
 - **Name:**
-  - Name of wiki: for example `blog01-yourname`
+  - Name of wiki: for example `blog02-yourname`
   - Administrator account: choose a username and a password, and add an email
   - Choose **Ask me more questions** to see the options page
   - → **Continue**
@@ -167,7 +209,7 @@ EXIT;
  
 - On wks02, in PowerShell:
 ```
-scp $HOME\Downloads\LocalSettings.php yourusername@blog01-yourname:/tmp/
+scp $HOME\Downloads\LocalSettings.php yourusername@blog02-yourname:/tmp/
 ```
 - `yourusername` is your local Linux user
 - On the server:
@@ -177,7 +219,7 @@ scp $HOME\Downloads\LocalSettings.php yourusername@blog01-yourname:/tmp/
 - The `restorecon` fixes the SELinux label — a file moved from another folder keeps its old label and Apache is refused when it tries to read it
 ### 8.11 Check the blog is running
  
-- Browser on wks02 → `http://blog01-yourname/blog/`
+- Browser on wks02 → `http://blog02-yourname/blog/`
 - You should see the MediaWiki main page instead of the installer
 - If something is wrong:
   - Error page or blank page → `sudo tail -n 20 /var/log/httpd/error_log`
@@ -192,22 +234,46 @@ scp $HOME\Downloads\LocalSettings.php yourusername@blog01-yourname:/tmp/
   - Click **Edit**, replace the default text with a short welcome and a few sections
   - Click **Save changes**
 - Create more pages:
-  - In the address bar: `http://blog01-yourname/blog/index.php?title=About`
+  - In the address bar: `http://blog02-yourname/blog/index.php?title=About`
   - Click **Create**, add text, and save
   - Do it again for two or three more pages or posts
-- Wiki text you can use in a page:
+### 9.1 Create the blog entry the assessment asks for
+ 
+- Create a page, for example `http://blog02-yourname/blog/index.php?title=Blog_Entry`
+- It must have **your full name** prominently displayed, as a big heading at the top
+- It must include the **original URL** of the blog software you chose (for MediaWiki: https://www.mediawiki.org)
+- Wiki text you can use:
 ```
+= Your Full Name =
+This blog runs on MediaWiki.
+Original site: https://www.mediawiki.org
 == A heading ==
-Some normal text.
 * a bullet
-* another bullet
 [[About]] makes a link to another page.
-[[Category:Rehearsal]]
+[[Category:Assessment]]
 ```
-- Link the pages together from the main page
+- Link the entry from the main page
 - Open **Recent changes** to show all your edits
-- Browse the finished site from wks02 by hostname, logged out, to show the public pages
-- Screenshot the public pages, the login, and the content
+### 9.2 Optional: add a meme
+ 
+- Allow uploads:
+  - `sudo vi /var/www/html/blog/LocalSettings.php`
+  - Find `$wgEnableUploads = false;` and change it to `true`
+- Let Apache write to the images folder, with the right SELinux label:
+  - `sudo chown -R apache:apache /var/www/html/blog/images`
+  - `sudo dnf install -y policycoreutils-python-utils`
+  - `sudo semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/html/blog/images(/.*)?"`
+  - `sudo restorecon -Rv /var/www/html/blog/images`
+- On the wiki, open **Upload file** from the left menu and upload your meme
+- Add it to your entry: `[[File:YourMeme.jpg|thumb|a caption]]`
+- If the upload fails: `sudo tail -n 20 /var/log/httpd/error_log`
+### 9.3 Browse it from wks02 with your AD account
+ 
+- Log in to wks02 as your domain admin: `firstname.lastname-adm@yourname`
+- Open Chrome and go to `http://blog02-yourname/blog/` — **by hostname**, not the IP
+- Show the blog home page with your entry on it
+*(Deliverable 4 — screenshot of a browsing session from wks02 using your -adm AD account to your blog's home page, browsed by hostname, with a blog entry showing your name prominently and the original URL of the blog software; a meme is always appreciated)*
+ 
 ## Step 10: Time yourself
  
 - Run the whole thing from a clean snapshot and time each block
@@ -215,13 +281,14 @@ Some normal text.
 - Write down what took longest — that's the part to rehearse again
 ## Checklist before the assessment
  
-- Server named and addressed like the rest of the infrastructure
+- Server named `blog02-yourname` with IP `10.0.5.25`
 - A and PTR records exist for it on ad02
-- Domain joined, shows in Active Directory
+- SSH session as a named user, root elevation, pings and nslookups ready for Deliverables 1 and 2
+- Snapshot taken, then domain joined — shows in Active Directory
+- `-adm` account login with the home directory creation and `id` ready for Deliverable 3
 - httpd installed, running, enabled, and allowed through the firewall
 - Blog software installed (not WordPress) and set up
 - Real content showing, not just "Hello world"
-- Reachable from wks02 by hostname
+- A blog entry with your name prominently displayed and the original URL of the software
+- Reachable from wks02 by hostname, logged in with your `-adm` account
 - Your install notes written down
-
- 
