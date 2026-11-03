@@ -53,3 +53,4 @@ sudo realm join --user=firstname.lastname-adm@YOURNAME.LOCAL YOURNAME.LOCAL
 - **Server Manager** → **Tools** → **Active Directory Users and Computers**
 - Expand **yourname.local** → click the **Computers** folder
 - **WEB01-YOURNAME** should appear automatically — don't add it by hand
+[[testtest]]
